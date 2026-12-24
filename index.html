@@ -1111,13 +1111,26 @@ function fora(){if(!est.visible)return;est.visible=terra.visible=giraG.visible=f
 const zoomMetro=()=>Math.max(21,16.500/cam.aspect)/lejos();
 /* A la portada el túnel va passant */
 function viatgeMetro(){if(S.mode!=='resumen')return;const q=calm?0:S.t;tunel.position.x=-(q*VT%8);tren.position.y=calm?0:Math.sin(q*9)*.025+Math.sin(q*23)*.015;tren.rotation.z=calm?0:Math.sin(q*2.300)*.003;lloc(DINS[0],DINS[1]+tren.position.y,DINS[2])}
+let soM;
+/* So del metro arribant: remor del túnel, motor que baixa, juntes dels rails cada cop més lentes i fre final */
+function soMetro(ac,desti,soroll){if(!ac)return;const t0=ac.currentTime+.03,G0=soM=ac.createGain();G0.connect(desti);
+ const env=(g,ps)=>{g.gain.setValueAtTime(.0001,t0);ps.forEach(([t,v])=>g.gain.linearRampToValueAtTime(v,t0+t))},
+ remor=(tipus,f0,f1,q,ps)=>{const s=ac.createBufferSource(),F=ac.createBiquadFilter(),g=ac.createGain();s.buffer=soroll;s.loop=true;F.type=tipus;F.Q.value=q;F.frequency.setValueAtTime(f0,t0);F.frequency.exponentialRampToValueAtTime(f1,t0+TA);env(g,ps);s.connect(F).connect(g).connect(G0);s.start(t0,Math.random());s.stop(t0+TA+.6)},
+ to=(tipus,f0,f1,a,b,ps,lp)=>{const o=ac.createOscillator(),F=ac.createBiquadFilter(),g=ac.createGain();o.type=tipus;o.frequency.setValueAtTime(f0,t0+a);o.frequency.linearRampToValueAtTime(f1,t0+b);F.type='lowpass';F.frequency.value=lp;env(g,ps);o.connect(F).connect(g).connect(G0);o.start(t0);o.stop(t0+TA+.6)};
+ remor('lowpass',190,70,.8,[[.7,1.500],[2.400,1.100],[TA,.25],[TA+.3,.0001]]);
+ remor('bandpass',900,260,.7,[[.9,.42],[2.200,.24],[TA-.2,.03],[TA,.0001]]);
+ to('sawtooth',430,48,0,TA,[[.6,.085],[2.600,.06],[TA-.1,.02],[TA,.0001]],900);to('triangle',862,97,0,TA,[[.6,.07],[2.600,.045],[TA-.1,.012],[TA,.0001]],2400);
+ to('sine',2840,2690,2.300,TA,[[2.300,.0001],[2.900,.02],[3.650,.034],[TA-.05,.0001]],6000);to('sine',3425,3230,2.300,TA,[[2.500,.0001],[3.100,.012],[3.700,.02],[TA-.05,.0001]],6000);
+ for(let d=3;d<51.500;d+=6.500)[0,1.300].forEach((x,k)=>{const f=1-Math.sqrt(1-Math.min(.999,(d+x)/52)),t=t0+f*TA,v=(k?.75:1)*(1-f*.45);
+  const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(125,t);o.frequency.exponentialRampToValueAtTime(48,t+.09);g.gain.setValueAtTime(.42*v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.13);o.connect(g).connect(G0);o.start(t);o.stop(t+.15);
+  const s=ac.createBufferSource(),F=ac.createBiquadFilter(),h=ac.createGain();s.buffer=soroll;F.type='bandpass';F.frequency.value=k?1500:1900;F.Q.value=1.600;h.gain.setValueAtTime(.34*v,t);h.gain.exponentialRampToValueAtTime(.0001,t+.06);s.connect(F).connect(h).connect(G0);s.start(t,Math.random());s.stop(t+.08)})}
 function metro(dt){const a=S.mt,t=S.mt+=dt,paso=x=>a<x&&t>=x,f=Math.min(1,t/TA),D=VT*TA/2;
  anda.visible=terra.visible=true;anda.position.x=D*(1-f)**2;terra.position.copy(lx).multiplyScalar(anda.position.x*ES);tunel.position.x=-((S.mx+D*(1-(1-f)**2))%8);tren.position.y=calm?0:Math.sin(S.t*20)*.03*(1-f);tren.rotation.z=calm?0:t<TA?.004*f:-.008*Math.exp(-(t-TA)*4)*Math.cos((t-TA)*9);
  lloc(DINS[0]+(t<TA?.5*Math.sin(f*Math.PI):0),DINS[1]+tren.position.y,DINS[2]);
- if(paso(.02)&&ac){[12,11,9,7,5,4,2,0].forEach((q,i)=>tone(mtof(45+q),.07,.7,i*.42,3,.3-i*.05));noise('lowpass',520,.7,.42,4.400);drop1(300,55,.13,4,'sawtooth');for(let i=0;i<7;i++)noise('bandpass',900,2,.16,.07,ac.currentTime+.1*i*i*.75+.1)}
+ if(paso(.02))soMetro(ac,master,noiseB);
  if(paso(.5))[8,5].forEach((q,i)=>tone(deg(q),.13,1.600,i*.38,1));
  if(paso(2.700))noise('bandpass',3400,9,.05,1.200);
- if(paso(TA)){noise('highpass',2600,.7,.18,.6);drop1(120,55,.4,.2);[0,.16].forEach((w,i)=>tone(i?1568:1175,.14,.25,w,3))}
+ if(paso(TA)){if(ac)soM?.gain.setTargetAtTime(0,ac.currentTime+.05,.09);noise('highpass',2600,.7,.18,.6);drop1(120,55,.4,.2);[0,.16].forEach((w,i)=>tone(i?1568:1175,.14,.25,w,3))}
  const k=sm(TA+.05,TA+.65,t);portes.forEach((o,i)=>o.position.x=(i?1:-1)*1.850*k);
  if(t>=TA+.7){S.mode='play';S.and=true;S.ch=0;S.moved=false;S.cp=0;S.mk=-1;S.ma=0;S.mz=0;S.ms=0;tren.position.y=tren.rotation.z=0;S.p.copy(BOLA);S.v.set(0,0,0);S.refY=S.p.y;ambiente(CH[0],.3);[5,8,12].forEach((q,i)=>tone(deg(q),.14,.8,i*.08));tip('Mou la bola i surt per l’escala')}}
 /* L'andana, ja jugable: el tren marxa quan t'allunyes i l'escala canta mentre puges */
