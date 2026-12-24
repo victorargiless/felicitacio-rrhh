@@ -1023,7 +1023,8 @@ function respawn(){const c=cps[S.cp];S.p.set(c.x,c.y+3,c.z);S.v.set(0,0,0);S.ref
 let capT,mes='';
 function chapter(i){S.ch=i;note=0;const C=CH[i];paintBall(C.ball);ambiente(C,.45);S.pin=C.ball;const h=H[i]||(FIN.n<12?{m:'I ara…',l:'A prendre els 12 raïms!'}:{m:'Cap d’Any',l:'Feliç 2027'});$('count').textContent=H[i]?textHud(i):`Raïm · ${FIN.n} de 12`;snow.visible=!!C.part;if(C.part)snow.material.uniforms.pc.value.copy(raw(C.part));
  $('cap').classList.remove('baix');$('capt').textContent=h.m;$('capn').textContent=h.l;const nuevo=mes!==h.m;mes=h.m;clearTimeout(capT);
- if(S.mode==='play'){setTimeout(()=>{if(S.mode==='play'&&S.stop<0)$('cap').style.opacity=1},i?0:500);capT=setTimeout(()=>{$('cap').style.opacity=0;if(!i&&!S.moved&&S.stop<0)tip(touch?'Arrossega el dit per rodar':'Fletxes, WASD o arrossega amb el ratolí')},nuevo?2300:1500)}}
+ if(S.mode==='play'){setTimeout(()=>{if(S.mode==='play'&&S.stop<0)$('cap').style.opacity=1},i?0:500);capT=setTimeout(()=>{$('cap').style.opacity=0;if(!i&&!S.moved&&S.stop<0)tip(dit?'Llisca el dit per rodar':'Fletxes, WASD o arrossega amb el ratolí')},nuevo?2300:1500)}}
+let dit=touch;addEventListener('pointerdown',e=>dit=e.pointerType!=='mouse',true);
 function tip(t){$('tip').textContent=t;$('tip').style.opacity=1;const h=()=>{if(S.moved||S.mode!=='play')$('tip').style.opacity=0;else setTimeout(h,300)};setTimeout(h,1500)}
 const suelta=()=>{for(const k in keys)keys[k]=false;drop()};
 /* El texto se abre al acercarse a la luz y se cierra al alejarse, siempre */
@@ -1071,11 +1072,11 @@ function metro(dt){const a=S.mt,t=S.mt+=dt,paso=x=>a<x&&t>=x,f=Math.min(1,t/TA),
  if(paso(2.700))noise('bandpass',3400,9,.05,1.200);
  if(paso(TA)){noise('highpass',2600,.7,.18,.6);drop1(120,55,.4,.2);[0,.16].forEach((w,i)=>tone(i?1568:1175,.14,.25,w,3))}
  const k=sm(TA+.05,TA+.65,t);portes.forEach((o,i)=>o.position.x=(i?1:-1)*1.850*k);
- if(t>=TA+.7){S.mode='play';S.and=true;S.ch=0;S.moved=false;S.cp=0;S.mk=-1;S.ma=0;S.mz=0;S.ms=0;tren.position.y=tren.rotation.z=0;S.p.copy(BOLA);S.v.set(0,0,0);S.refY=S.p.y;ambiente(CH[0],.3);[5,8,12].forEach((q,i)=>tone(deg(q),.14,.8,i*.08));tip(touch?'Arrossega el dit i surt per l’escala':'Mou la bola amb les fletxes i surt per l’escala')}}
+ if(t>=TA+.7){S.mode='play';S.and=true;S.ch=0;S.moved=false;S.cp=0;S.mk=-1;S.ma=0;S.mz=0;S.ms=0;tren.position.y=tren.rotation.z=0;S.p.copy(BOLA);S.v.set(0,0,0);S.refY=S.p.y;ambiente(CH[0],.3);[5,8,12].forEach((q,i)=>tone(deg(q),.14,.8,i*.08));tip(dit?'Llisca el dit per moure’t i surt per l’escala':'Mou-te amb les fletxes del teclat i surt per l’escala')}}
 /* L'andana, ja jugable: el tren marxa quan t'allunyes i l'escala canta mentre puges */
 function andana(dt){BOLA.copy(S.p);spin(giraG,S.surf?.vel?tmp.copy(S.v).sub(S.surf.vel):S.v,R,dt);tmp.copy(S.p).sub(est.position);const x=tmp.dot(lx)/ES,z=tmp.dot(lz)/ES;
  if(!S.mz&&z>-2.600){S.mz=.001;[0,.17,.34].forEach(w=>{tone(1318,.08,.12,w,3,.4);tone(1047,.08,.12,w+.08,3,.4)})}
- if(S.mz){const a=S.mz,t=S.mz+=dt;tren2.position.x=-4+1.700*Math.max(0,t-.7)**2;if(tren2.position.x>130)tren2.visible=false;if(a<.7&&t>=.7){[0,2,4,5,7,9,11,12].forEach((q,i)=>tone(mtof(47+q),.045,.5,i*.18,3,.2+i*.08));noise('lowpass',520,.7,.3,3.600,0,.4)}}
+ if(S.mz){const a=S.mz,t=S.mz+=dt;tren2.position.x=-4-1.700*Math.max(0,t-.7)**2;if(tren2.position.x<-130)tren2.visible=false;if(a<.7&&t>=.7){[0,2,4,5,7,9,11,12].forEach((q,i)=>tone(mtof(47+q),.045,.5,i*.18,3,-.1-i*.08));noise('lowpass',520,.7,.3,3.600,0,-.4)}}
  if(!S.ma&&x>8&&z>-2){S.ma=.001;[0,.17,.34].forEach(w=>{tone(1318,.09,.12,w,3,-.3);tone(1047,.09,.12,w+.08,3,-.3)})}
  if(S.ma){const a=S.ma,t=S.ma+=dt;portes.forEach((o,i)=>o.position.x=(i?1:-1)*1.850*(1-sm(.4,1,t)));tren.position.x=-2.200*Math.max(0,t-1.200)**2;if(tren.position.x<-120)tren.visible=false;
   if(a<1.200&&t>=1.200){[0,2,4,5,7,9,11,12].forEach((q,i)=>tone(mtof(45+q),.05,.5,i*.17,3,-.2-i*.09));noise('lowpass',520,.7,.3,3.400,0,-.4)}}
