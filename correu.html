@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><title>Enviar la felicitació</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;src:url(lib/archivo.woff2) format('woff2')}
+*{box-sizing:border-box}body{margin:0;background:#e8edff;color:#101c52;font:500 17px/1.5 Archivo,"Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:32px 16px 56px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:0 0 8px;text-wrap:balance}p{margin:0 0 20px}
+.b{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:13px 20px;min-height:48px;cursor:pointer;background:#254ffd;color:#fff;flex:1 1 180px}
+button:hover{background:#1433b8}button:focus-visible{outline:3px solid #101c52;outline-offset:3px}
+#av{min-height:52px;padding:12px 16px;border-radius:10px;background:#fff;margin:0 0 24px;font-weight:600}#av.ok{background:#101c52;color:#fff}
+#m{background:#fff;border-radius:12px;overflow:hidden}
+</style></head><body><main>
+<h1>Envia la felicitació</h1>
+<p>Tria el teu correu. Es copia tot el missatge i s'obre un correu nou amb l'assumpte posat: només has d'enganxar.</p>
+<div class="b"><button data-c="app">Outlook o app de correu</button><button data-c="owa">Outlook web</button><button data-c="gmail">Gmail</button></div>
+<div id="av" role="status">Encara no s'ha copiat res.</div>
+<div id="m"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="padding:20px 10px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:100%">
+<tr><td><a href="https://victorargiless.github.io/felicitacio-rrhh/"><img src="https://victorargiless.github.io/felicitacio-rrhh/Bon-Nadal-RRHH.gif" width="600" alt="Bon Nadal, equip! Clica per obrir la felicitació" style="display:block;width:100%;max-width:600px;height:auto;border:0"></a></td></tr>
+<tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:25px;color:#101c52;padding:24px 8px 0">Aquest any la felicitació no es llegeix: <b>s'hi juga</b>. Puja al metro a Vall d'Hebron, passa per totes les àrees de Recursos Humans i arriba a temps per als 12 raïms.</td></tr>
+<tr><td align="center" style="padding:24px 8px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#254ffd" style="padding:14px 30px"><a href="https://victorargiless.github.io/felicitacio-rrhh/" style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:bold;color:#ffffff;text-decoration:none">Obre la felicitació</a></td></tr></table></td></tr>
+<tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#4a5480;padding:0 8px">Funciona al mòbil i a l'ordinador. Millor amb so!<br><br><b style="color:#101c52">Bones festes i feliç 2027!</b></td></tr>
+</table></td></tr></table></div>
+</main><script>
+const A='Bon Nadal, equip! Puja al metro 🎄',U='https://victorargiless.github.io/felicitacio-rrhh/',m=document.getElementById('m'),av=document.getElementById('av'),
+T="Aquest any la felicitació no es llegeix: s'hi juga. Puja al metro a Vall d'Hebron, passa per totes les àrees de Recursos Humans i arriba a temps per als 12 raïms.\n\nObre la felicitació: "+U+"\n\nFunciona al mòbil i a l'ordinador. Millor amb so!\n\nBones festes i feliç 2027!",
+H=m.innerHTML,s=encodeURIComponent(A);
+function copia(){const r=document.createRange(),g=getSelection();r.selectNodeContents(m);g.removeAllRanges();g.addRange(r);let ok=false;
+ const f=e=>{e.clipboardData.setData('text/html',H);e.clipboardData.setData('text/plain',T);e.preventDefault();ok=true};
+ document.addEventListener('copy',f);try{document.execCommand('copy')}catch{}document.removeEventListener('copy',f);g.removeAllRanges();return ok}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=copia(),c=b.dataset.c;av.classList.toggle('ok',ok);
+ av.textContent=ok?'Copiat! Al correu nou, clica dins del missatge i enganxa (Ctrl+V, o mantén premut al mòbil).':'No s\'ha pogut copiar sol. Selecciona el missatge d\'aquí sota, copia\'l i enganxa\'l al correu.';if(!ok)return;
+ if(c==='app')location.href='mailto:?subject='+s;else window.open(c==='gmail'?'https://mail.google.com/mail/?view=cm&fs=1&su='+s:'https://outlook.office.com/mail/deeplink/compose?subject='+s,'_blank','noopener')});
+</script></body></html>
