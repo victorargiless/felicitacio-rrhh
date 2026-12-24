@@ -99,7 +99,7 @@ h1,h2,p,ul{margin:0}
 @keyframes toc{0%,43%{transform:none}50%{transform:scale(1.18,.82)}58%{transform:translateY(-9px) scale(.95,1.06)}68%,100%{transform:none}}
 @keyframes fet{0%,50%{transform:scale(0)}60%{transform:scale(1.25)}66%,90%{transform:scale(1)}98%,100%{transform:scale(0)}}
 .barra{grid-column:1/-1;height:9px;border-radius:9px;background:#fff;overflow:hidden}.barra i{display:block;height:100%;width:0;border-radius:9px;background:var(--sol);transition:width .4s}#fj.fet .barra i{background:#ffcf4a}
-#tasca{position:fixed;inset:auto 14px 4vh;width:fit-content;max-width:min(620px,calc(100vw - 28px));margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 10px;border-radius:18px;background:#fff;color:var(--ink);font-weight:600;line-height:1.25;box-shadow:0 10px 30px #0a176059;pointer-events:none;transition:opacity .3s}#tasca svg{flex:none;width:42px;height:42px}#tasca{overflow:hidden;padding-bottom:13px}#tn{flex:none;display:flex;gap:14px;padding-left:14px;border-left:2px solid #dfe6ff;white-space:nowrap}#tn i{font-style:normal;font-size:14px;display:grid;justify-items:center}#tn b{color:var(--sol);font-size:23px;line-height:1;font-weight:800;order:-1}#tasca u{position:absolute;left:0;right:0;bottom:0;height:5px;background:#dfe6ff}#tasca u i{display:block;height:100%;width:0;background:var(--sol);transition:width .4s}@media(max-width:600px){#tasca{gap:9px;font-size:15px}#tasca svg{width:34px;height:34px}#tn{gap:10px;padding-left:9px}#tn i{font-size:12px}}
+#tasca{position:fixed;inset:auto 14px 4vh;width:fit-content;max-width:min(620px,calc(100vw - 28px));margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 10px;border-radius:18px;background:#fff;color:var(--ink);font-weight:600;line-height:1.25;box-shadow:0 10px 30px #0a176059;pointer-events:none;transition:opacity .3s}#tasca svg{flex:none;width:42px;height:42px}#tasca .tt{line-height:1.4}#td{display:inline-block;margin-right:8px;padding:1px 9px;border-radius:6px;background:var(--sol);color:#fff;font-size:.82em;font-weight:700;text-transform:uppercase}#tasca{overflow:hidden;padding-bottom:13px}#tn{flex:none;display:flex;gap:14px;padding-left:14px;border-left:2px solid #dfe6ff;white-space:nowrap}#tn i{font-style:normal;font-size:14px;display:grid;justify-items:center}#tn b{color:var(--sol);font-size:23px;line-height:1;font-weight:800;order:-1}#tasca u{position:absolute;left:0;right:0;bottom:0;height:5px;background:#dfe6ff}#tasca u i{display:block;height:100%;width:0;background:var(--sol);transition:width .4s}@media(max-width:600px){#tasca{gap:9px;font-size:15px}#tasca svg{width:34px;height:34px}#tn{gap:10px;padding-left:9px}#tn i{font-size:12px}}
 @media(max-width:600px),(max-height:500px){#fj{grid-template-columns:112px minmax(0,1fr);gap:8px 12px;margin:8px 0 0;padding:10px}#fj .tx{font-size:16px}#fj .tx b{font-size:14px}.demo{height:70px}.demo #fi{width:44px;height:44px;right:8px}@keyframes roda{0%{transform:translateX(-34px) rotate(0)}45%,88%{transform:translateX(26px) rotate(300deg);opacity:1}96%,100%{transform:translateX(26px) rotate(300deg);opacity:0}}}
 @media(max-width:600px),(max-height:500px){.corto{display:block}.largo,#cifra,#fp,#fm,#fs{display:none!important}
  #ficha h2{font-size:25px;margin:9px 0 5px}#ficha{padding:15px 18px;overflow:visible}#ficha::after{content:"";position:absolute;left:calc(var(--ox,50%) - 13px);top:100%;border:13px solid transparent;border-top-color:#fff;border-bottom:0}.fijo{margin-top:12px}}
@@ -132,7 +132,7 @@ h1,h2,p,ul{margin:0}
 <div id="llum" aria-hidden="true"></div><div id="mes" aria-hidden="true"><div id="doce"></div></div>
 <div id="cap" style="opacity:0"><b id="capt"></b><span id="capn"></span></div>
 <div id="tip" style="opacity:0"><div id="guia"><div class="pc"><div class="tecles"><i><svg viewBox="0 0 20 20"><path d="M10 3l8 13H2z"/></svg></i><i><svg viewBox="0 0 20 20"><path d="M3 10l13-8v16z"/></svg></i><i><svg viewBox="0 0 20 20"><path d="M10 17L2 4h16z"/></svg></i><i><svg viewBox="0 0 20 20"><path d="M17 10L4 18V2z"/></svg></i></div>Fletxes del teclat</div><span class="pc">o</span><div><div class="anell"><u><svg class="pc" viewBox="0 0 24 24"><path d="M4 2l16 9.500-7 1.700-3.600 6.600z"/></svg><svg class="mob" viewBox="0 0 24 24"><path d="M9 11V4a2 2 0 014 0v6l5.500 1.300A2.500 2.500 0 0120.400 14l-.9 5.500A3 3 0 0116.500 22h-4.300a3 3 0 01-2.300-1.100L5 15.200a1.700 1.700 0 012.400-2.400z"/></svg></u></div><span class="pc">Arrossega amb el ratolí</span><span class="mob">Llisca el dit per la pantalla</span></div></div><span id="tipt"></span></div>
-<div id="tasca" class="off"><svg id="ti" viewBox="0 0 48 48" aria-hidden="true"></svg><span id="tx"></span><span id="tn"></span><u><i id="tb"></i></u></div>
+<div id="tasca" class="off"><svg id="ti" viewBox="0 0 48 48" aria-hidden="true"></svg><span class="tt"><b id="td"></b><span id="tx"></span></span><span id="tn"></span><u><i id="tb"></i></u></div>
 <div id="joy" hidden><i></i></div>
 <nav id="lista" class="off" inert aria-label="Parades"></nav>
 <article id="ficha" class="off" inert aria-live="polite" aria-labelledby="ft">
@@ -159,7 +159,7 @@ const R=.5, G=22;
 /* ---------- Les setze àrees de Recursos Humans ----------
    m nom curt, l nom de l'àrea, t titular, p text (escriptori), j com es juga, g en acabar */
 const H=[
-{m:'Borsa de Treball',l:'La cua del talent',t:'El talent fa cua a la borsa',p:'Algú d’aquesta cua encara no sap que d’aquí a uns mesos serà imprescindible. Cal trobar-lo abans que es cansi d’esperar.',j:'Acosta’t a les 5 persones amb estrella: et seguiran en fila.',g:'Quina cua de talent!'},
+{m:'Borsa de Treball',l:'La cua del talent',t:'El talent fa cua a la borsa',p:'Algú d’aquesta cua encara no sap que d’aquí a uns mesos serà imprescindible. Cal trobar-lo abans que es cansi d’esperar.',j:'Recull les 5 persones amb estrella i porta-les a la cua de la borsa.',g:'Quina cua de talent!'},
 {m:'Punt d’Informació',l:'Pregunti, pregunti',t:'«Perdoni, una pregunta ràpida…»',p:'Mai no és ràpida i mai no n’és només una. Però aquí sempre hi ha algú que sap la resposta, o que sap qui la sap.',j:'Troba les 4 coses que et demanen: targeta, bata, clau i cafè.',g:'Tot resolt. Següent!'},
 {m:'Jurídics',l:'La lletra petita',t:'Una signatura aquí, si us plau',p:'I una altra aquí. I aquí. I en aquesta còpia també. Algú s’ha llegit la lletra petita perquè la resta puguem dormir tranquils.',j:'Ressegueix la signatura seguint el punt vermell gros.',g:'Signat i ben signat'},
 {m:'Selecció',l:'La persona ideal',t:'La muntanya de currículums',p:'Llegir, trucar, entrevistar i encertar. Darrere de cada full hi ha algú amb ganes de començar.',j:'Tomba les torres fins que surti la persona ideal.',g:'El lloc ja té nom'},
@@ -541,8 +541,8 @@ const IC=[pers('#2fa88a')+estr(39,10,.95),
  '<path d="M9 13L16 6M39 13l-7-7M14 41l-4 5M34 41l4 5" stroke="#101c52" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="26" r="17" fill="#e0364f"/><circle cx="24" cy="26" r="13" fill="#fff"/><path d="M24 18v8h6" fill="none" stroke="#101c52" stroke-width="3" stroke-linecap="round"/>',''];
 /* La línia de sota: què cal fer, què portes i què queda */
 let tasca='';
-function guies(){let i=-1,v='';if(S.mode==='play'&&!S.and){i=JOC.findIndex(q=>q&&Math.abs(S.p.x-q.c.x)<10.500&&Math.abs(S.p.z-q.c.z)<10.500&&Math.abs(S.p.y-q.c.y)<9);if(i>=0&&i<NA&&STOPS[i].v&&!JOC[i].fet&&S.stop<0&&$('lista').inert)v=i+'|'+JOC[i].n}
- if(v===tasca)return;tasca=v;$('tasca').classList.toggle('off',!v);if(!v)return;const J=JOC[i],q=J.tot-J.n;$('ti').innerHTML=IC[i];$('tx').textContent=H[i].j;$('tn').innerHTML=`<i>Portes <b>${J.n}</b></i><i>${q===1?'Queda':'Queden'} <b>${q}</b></i>`;$('tb').style.width=J.n/J.tot*100+'%'}
+function guies(){let i=-1,v='';if(S.mode==='play'&&!S.and){i=JOC.findIndex(q=>q&&Math.abs(S.p.x-q.c.x)<10.500&&Math.abs(S.p.z-q.c.z)<10.500&&Math.abs(S.p.y-q.c.y)<9);if(i>=0&&i<NA&&STOPS[i].v&&!JOC[i].fet&&S.stop<0&&$('lista').inert)v=i+'|'+JOC[i].n+'|'+(JOC[i].ma||0)}
+ if(v===tasca)return;tasca=v;$('tasca').classList.toggle('off',!v);if(!v)return;const J=JOC[i],te=J.n+(J.ma||0),q=J.tot-te;$('ti').innerHTML=IC[i];$('td').textContent=H[i].m;$('tx').textContent=q?H[i].j:'Ja les tens totes! Ara porta-les a la cua de la borsa.';$('tn').innerHTML=`<i>Portes <b>${te}</b></i><i>${q===1?'Queda':'Queden'} <b>${q}</b></i>`;$('tb').style.width=te/J.tot*100+'%'}
 
 /* ---------- Dotze minijocs, un per àrea ----------
    Cada joc té un comptador; tick() corre mentre la bola és a prop de la plaça */
@@ -560,12 +560,14 @@ const pla=(sx,sy)=>[.7071*(sx+sy),.7071*(sy-sx)];
 
 const PLACA={
 atraccio(c,i){ // els candidats segueixen la bola en fila
- const pos=[[3.600,4.200],[6.600,2.600],[-4.400,-2.700],[-3.800,6.800],[3.400,7.200]],cua=[],ps=pos.map(([x,z],k)=>({o:prop(persona(k+1,['#ffcf4a','#ffffff','#2fa88a','#ff8a3c','#e0364f'][k]),c.x+x,c.y,c.z+z,1.250,P4),e:estrella(0,0,0,.8),x,z,k,s:-1}));let pas=[];
+ const pos=[[3.600,4.200],[6.600,2.600],[-6,1.600],[-3.800,6.800],[3.400,7.200]],cua=[],ps=pos.map(([x,z],k)=>({o:prop(persona(k+1,['#ffcf4a','#ffffff','#2fa88a','#ff8a3c','#e0364f'][k]),c.x+x,c.y,c.z+z,1.250,P4),e:estrella(0,0,0,.8),x,z,k,s:-1,d:-1}));let pas=[];
  joc(i,c,5,(t,dt)=>{const dins=Math.abs(S.p.x-c.x)<8.500&&Math.abs(S.p.z-c.z)<8.500&&Math.abs(S.p.y-c.y)<2,u=pas[0];if(dins&&(!u||Math.hypot(u[0]-S.p.x,u[1]-S.p.z)>.25)){pas.unshift([S.p.x,S.p.z]);pas.length=Math.min(pas.length,60)}
-  ps.forEach(p=>{const q=p.o.position;if(p.s<0){q.x=c.x+p.x+Math.cos(t*.9+p.k)*.8;q.z=c.z+p.z+Math.sin(t*.9+p.k)*.8;if(Math.hypot(S.p.x-q.x,S.p.z-q.z)<1.600&&Math.abs(S.p.y-c.y-.5)<1.500){p.s=cua.length;cua.push(p);punt(i,q.x,c.y+2,q.z)}}
+  ps.forEach(p=>{const q=p.o.position;if(p.d>=0){const f=fr(c,-5.600,-5.600,p.d*1.150,3.750,0),k=1-Math.exp(-dt*5);q.x+=(f[0]-q.x)*k;q.z+=(f[2]-q.z)*k}
+   else if(p.s<0){q.x=c.x+p.x+Math.cos(t*.9+p.k)*.8;q.z=c.z+p.z+Math.sin(t*.9+p.k)*.8;if(Math.hypot(S.p.x-q.x,S.p.z-q.z)<1.600&&Math.abs(S.p.y-c.y-.5)<1.500){p.s=cua.length;cua.push(p);tone(deg(5+cua.length),.13,.6,0,3);tone(deg(9+cua.length),.08,.6,.07,3);burst(V(q.x,c.y+2,q.z),10,GOLD,3.500,.8)}}
    else{const g=pas[Math.min(pas.length-1,(p.s+1)*5)];if(g){const k=1-Math.exp(-dt*9);q.x+=(g[0]-q.x)*k;q.z+=(g[1]-q.z)*k}}
-   q.y=c.y+Math.abs(Math.sin(t*6+p.k))*(p.s<0?.1:.25);p.e.position.set(q.x,q.y+2.500,q.z);p.e.rotation.y=P4+Math.sin(t*2.500)*.7;p.e.visible=p.s<0})},
-  ()=>{cua.length=0;pas=[];ps.forEach(p=>{p.s=-1;p.o.position.set(c.x+p.x,c.y,c.z+p.z);p.e.position.set(c.x+p.x,c.y+2.500,c.z+p.z)})})},
+   q.y=c.y+Math.abs(Math.sin(t*6+p.k))*(p.s<0?.1:.25);p.e.position.set(q.x,q.y+2.500,q.z);p.e.rotation.y=P4+Math.sin(t*2.500)*.7;p.e.visible=p.s<0&&p.d<0});
+  {const u=S.p.x-c.x+5.600,w=S.p.z-c.z+5.600,ax=(u-w)*.7071,az=(u+w)*.7071;if(cua.length&&dins&&ax>-1.500&&ax<6.800&&az<5.400)for(const p of cua.splice(0)){p.d=JOC[i].n;punt(i,p.o.position.x,c.y+2,p.o.position.z)}JOC[i].ma=cua.length}},
+  ()=>{cua.length=0;pas=[];ps.forEach(p=>{p.s=-1;p.d=-1;p.o.position.set(c.x+p.x,c.y,c.z+p.z);p.e.position.set(c.x+p.x,c.y+2.500,c.z+p.z)})})},
 
 seleccio(c,i){ // la persona ideal surt d'una de les torres de currículums
  const o=prop(persona(2,'#ffcf4a'),0,-20,0,1.700,P4),e=estrella(0,-20,0,1.500);let vist=[],on=3,a=-1,x=0,z=0;
